@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: rabbitmq-receiver
+
+  datasource:
+    url: jdbc:postgresql://localhost:5435/postgres
+    username: postgres
+    password: ratsql
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties.hibernate:
+      format_sql: true
+      show_sql: true
+  rabbitmq:
+
+
+rabbitmq:
+  exchanges:
+    internal: internal.exchange
+  queues:
+    notification: notification.queue
+  routing-keys:
+    internal-notification: internal.notification.routing-key
